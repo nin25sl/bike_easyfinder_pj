@@ -29,3 +29,7 @@ xcuserdata/
 # XcodeGen generated user data
 ios/BikeEasyFinder/*.xcodeproj/xcuserdata/
 ios/BikeEasyFinder/*.xcworkspace/xcuserdata/
+
+# Apple signing keys and Finder aliases
+*.p8
+*.p8のエイリアス
