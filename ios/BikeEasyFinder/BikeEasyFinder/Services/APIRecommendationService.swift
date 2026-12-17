@@ -2,13 +2,22 @@ import CoreLocation
 import Foundation
 
 enum APIRecommendationError: LocalizedError {
+    case invalidRequest
+    case endpointNotFound
+    case rateLimited
     case invalidResponse
     case serviceUnavailable
 
     var errorDescription: String? {
         switch self {
+        case .invalidRequest:
+            "検索条件を推薦APIが受け付けませんでした。アプリとAPIのバージョン、検索条件を確認してください。"
+        case .endpointNotFound:
+            "推薦APIの接続先またはパスが正しくありません。APIのURL設定を確認してください。"
+        case .rateLimited:
+            "推薦APIへのアクセスが集中しています。少し待ってからもう一度お試しください。"
         case .invalidResponse:
-            "推薦データを読み取れませんでした。"
+            "推薦APIの応答形式が正しくありません。APIを更新してからもう一度お試しください。"
         case .serviceUnavailable:
             "推薦サービスに接続できませんでした。もう一度お試しください。"
         }
@@ -80,14 +89,23 @@ struct APIRecommendationService: RecommendationProviding {
         let (data, response) = try await perform(request, retryCount: 1)
         guard let http = response as? HTTPURLResponse else { throw APIRecommendationError.invalidResponse }
         guard http.statusCode == 200 else {
-            throw [503, 504].contains(http.statusCode)
-                ? APIRecommendationError.serviceUnavailable
-                : APIRecommendationError.invalidResponse
+            switch http.statusCode {
+            case 400, 422:
+                throw APIRecommendationError.invalidRequest
+            case 404:
+                throw APIRecommendationError.endpointNotFound
+            case 429:
+                throw APIRecommendationError.rateLimited
+            case 500...599:
+                throw APIRecommendationError.serviceUnavailable
+            default:
+                throw APIRecommendationError.invalidResponse
+            }
         }
         do {
             let response = try decoder.decode(RecommendationResponseDTO.self, from: data)
             return RecommendationResult(
-                spots: response.candidates.map { $0.spot(recommendationID: response.recommendationID) },
+                spots: response.candidates.map { $0.spot(recommendationID: response.recommendationId) },
                 warnings: response.warnings.map(\.message)
             )
         } catch {
@@ -150,7 +168,7 @@ private struct CoordinateDTO: Codable {
 }
 
 private struct RecommendationResponseDTO: Decodable {
-    let recommendationID: UUID
+    let recommendationId: UUID
     let candidates: [RecommendationCandidateDTO]
     let warnings: [WarningDTO]
 }
@@ -161,7 +179,7 @@ private struct WarningDTO: Decodable {
 }
 
 private struct RecommendationCandidateDTO: Decodable {
-    let spotID: UUID
+    let spotId: UUID
     let name: String
     let summary: String?
     let coordinate: CoordinateDTO
@@ -175,7 +193,7 @@ private struct RecommendationCandidateDTO: Decodable {
 
     func spot(recommendationID: UUID) -> TouringSpot {
         TouringSpot(
-            id: spotID,
+            id: spotId,
             name: name,
             summary: summary ?? "詳細情報は現地で確認してください。",
             latitude: coordinate.latitude,

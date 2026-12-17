@@ -16,8 +16,23 @@ class FakeRepository:
         self.events = 0
         self.stay_minutes = stay_minutes
         self.name = name
+        self.last_search: dict[str, object] = {}
 
-    def nearby_spots(self, origin: Coordinate, radius_km: float):
+    def nearby_spots(
+        self,
+        origin: Coordinate,
+        radius_km: float,
+        *,
+        available_minutes: int,
+        allow_highway: bool,
+        limit: int = 100,
+    ):
+        self.last_search = {
+            "radius_km": radius_km,
+            "available_minutes": available_minutes,
+            "allow_highway": allow_highway,
+            "limit": limit,
+        }
         return [
             Spot(
                 id=UUID("00000000-0000-0000-0000-000000000001"),
@@ -49,6 +64,26 @@ def client_and_repository(stay_minutes: int = 97, name: str = "海岸展望所")
         engine=RecommendationEngine(ApproximateRouteProvider(), "mvp-1.1", "test-data"),
     )
     return TestClient(app), repository
+
+
+def test_recommendation_requests_spots_near_the_available_time() -> None:
+    client, repository = client_and_repository()
+    response = client.post(
+        "/v1/recommendations",
+        json={
+            "origin": {"latitude": 33.59, "longitude": 130.4},
+            "available_minutes": 240,
+            "interests": ["any"],
+            "allow_highway": False,
+        },
+    )
+    assert response.status_code == 200
+    assert repository.last_search == {
+        "radius_km": 250,
+        "available_minutes": 240,
+        "allow_highway": False,
+        "limit": 100,
+    }
 
 
 def test_recommendation_endpoint() -> None:

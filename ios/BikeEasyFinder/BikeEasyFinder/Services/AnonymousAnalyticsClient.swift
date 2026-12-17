@@ -38,8 +38,8 @@ final class AnonymousAnalyticsClient {
     private let session: URLSession
     private let defaults: UserDefaults
     private let keychain: KeychainStore
-    private let encoder = JSONEncoder()
-    private let decoder = JSONDecoder()
+    private let encoder: JSONEncoder
+    private let decoder: JSONDecoder
     private var queue: [QueuedInteraction]
 
     init(
@@ -49,15 +49,19 @@ final class AnonymousAnalyticsClient {
         keychain: KeychainStore = KeychainStore(service: "com.bikeeasyfinder.analytics")
     ) {
         let configured = Bundle.main.object(forInfoDictionaryKey: "BikeAPIBaseURL") as? String
+        let encoder = JSONEncoder()
+        encoder.keyEncodingStrategy = .convertToSnakeCase
+        encoder.dateEncodingStrategy = .iso8601
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+
         self.baseURL = baseURL ?? URL(string: configured ?? "http://127.0.0.1:8000")!
         self.session = session
         self.defaults = defaults
         self.keychain = keychain
-        queue = []
-        encoder.keyEncodingStrategy = .convertToSnakeCase
-        encoder.dateEncodingStrategy = .iso8601
-        decoder.dateDecodingStrategy = .iso8601
-        queue = defaults.data(forKey: Keys.queue)
+        self.encoder = encoder
+        self.decoder = decoder
+        self.queue = defaults.data(forKey: Keys.queue)
             .flatMap { try? decoder.decode([QueuedInteraction].self, from: $0) } ?? []
         pruneExpired()
     }
@@ -201,4 +205,3 @@ final class KeychainStore {
         ]
     }
 }
-

@@ -8,42 +8,63 @@ from uuid import UUID
 from sqlalchemy import Engine, create_engine, text
 
 from .contracts import Coordinate, InteractionBatch
-from .recommendation import Spot
+from .recommendation import MAX_COARSE_CANDIDATES, Spot, coarse_ranking_parameters
 
 
 class Repository:
     def __init__(self, database_url: str | None = None, *, engine: Engine | None = None) -> None:
         self.engine = engine or create_engine(database_url, pool_pre_ping=True)
 
-    def nearby_spots(self, origin: Coordinate, radius_km: float, limit: int = 100) -> list[Spot]:
+    def nearby_spots(
+        self,
+        origin: Coordinate,
+        radius_km: float,
+        *,
+        available_minutes: int,
+        allow_highway: bool,
+        limit: int = MAX_COARSE_CANDIDATES,
+    ) -> list[Spot]:
+        ranking = coarse_ranking_parameters(allow_highway)
         statement = text(
             """
-            SELECT s.id, s.name, s.summary,
-                   COALESCE(primary_category.category_code, 'tourist_attraction') AS category,
-                   COALESCE(tags.values, ARRAY[]::text[]) AS tags,
-                   ST_Y(s.location::geometry) AS latitude,
-                   ST_X(s.location::geometry) AS longitude,
-                   s.suggested_stay_minutes, s.confidence, s.popularity_score,
-                   s.verified_at, s.hours_verified_at
-            FROM spots s
-            LEFT JOIN LATERAL (
-                SELECT category_code FROM spot_category_assignments
-                WHERE spot_id=s.id ORDER BY is_primary DESC, category_code LIMIT 1
-            ) primary_category ON true
-            LEFT JOIN LATERAL (
-                SELECT array_agg(tag_code ORDER BY tag_code) AS values
-                FROM spot_tag_assignments WHERE spot_id=s.id
-            ) tags ON true
-            WHERE s.publication_status='published'
-              AND s.business_status <> 'permanently_closed'
-              AND s.verified_at >= now() - interval '180 days'
-              AND ST_DWithin(
-                    s.location,
-                    ST_SetSRID(ST_MakePoint(:longitude, :latitude), 4326)::geography,
-                    :radius_meters
-              )
-            ORDER BY s.location <-> ST_SetSRID(ST_MakePoint(:longitude, :latitude), 4326)::geography,
-                     s.id
+            WITH origin AS (
+                SELECT ST_SetSRID(ST_MakePoint(:longitude, :latitude), 4326)::geography AS geog
+            ),
+            candidates AS (
+                SELECT s.id, s.name, s.summary,
+                       COALESCE(primary_category.category_code, 'tourist_attraction') AS category,
+                       COALESCE(tags.values, ARRAY[]::text[]) AS tags,
+                       ST_Y(s.location::geometry) AS latitude,
+                       ST_X(s.location::geometry) AS longitude,
+                       s.suggested_stay_minutes, s.confidence, s.popularity_score,
+                       s.verified_at, s.hours_verified_at,
+                       (
+                         GREATEST(1, CEIL(
+                           (ST_Distance(s.location, origin.geog) / 1000.0 * :road_factor)
+                           / :average_kph * 60
+                         ))::int * 2 + s.suggested_stay_minutes + :buffer_minutes
+                       ) AS approximate_total_minutes
+                FROM spots s
+                CROSS JOIN origin
+                LEFT JOIN LATERAL (
+                    SELECT category_code FROM spot_category_assignments
+                    WHERE spot_id=s.id ORDER BY is_primary DESC, category_code LIMIT 1
+                ) primary_category ON true
+                LEFT JOIN LATERAL (
+                    SELECT array_agg(tag_code ORDER BY tag_code) AS values
+                    FROM spot_tag_assignments WHERE spot_id=s.id
+                ) tags ON true
+                WHERE s.publication_status='published'
+                  AND s.business_status <> 'permanently_closed'
+                  AND s.verified_at >= now() - interval '180 days'
+                  AND ST_DWithin(s.location, origin.geog, :radius_meters)
+            )
+            SELECT id, name, summary, category, tags, latitude, longitude,
+                   suggested_stay_minutes, confidence, popularity_score,
+                   verified_at, hours_verified_at
+            FROM candidates
+            WHERE abs(approximate_total_minutes - :available_minutes) <= :tolerance_minutes
+            ORDER BY abs(approximate_total_minutes - :available_minutes), id
             LIMIT :limit
             """
         )
@@ -54,7 +75,9 @@ class Repository:
                     "longitude": origin.longitude,
                     "latitude": origin.latitude,
                     "radius_meters": radius_km * 1000,
+                    "available_minutes": available_minutes,
                     "limit": limit,
+                    **ranking,
                 },
             ).mappings()
             return [

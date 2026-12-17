@@ -37,6 +37,11 @@ class RouteProvider(Protocol):
     ) -> RouteEstimate: ...
 
 
+ROAD_DISTANCE_FACTOR = 1.22
+HIGHWAY_AVERAGE_KPH = 55
+LOCAL_ROAD_AVERAGE_KPH = 42
+
+
 def haversine_km(origin: Coordinate, destination: Coordinate) -> float:
     radius = 6371.0088
     lat1, lat2 = math.radians(origin.latitude), math.radians(destination.latitude)
@@ -77,8 +82,8 @@ class ApproximateRouteProvider:
         stay_minutes: int = 0,
     ) -> RouteEstimate:
         direct_km = haversine_km(origin, destination)
-        road_km = direct_km * 1.22
-        average_kph = 55 if allow_highway else 42
+        road_km = direct_km * ROAD_DISTANCE_FACTOR
+        average_kph = HIGHWAY_AVERAGE_KPH if allow_highway else LOCAL_ROAD_AVERAGE_KPH
         one_way = max(1, math.ceil(road_km / average_kph * 60))
         return RouteEstimate(
             outbound_minutes=one_way,

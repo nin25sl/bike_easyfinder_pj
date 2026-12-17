@@ -132,7 +132,7 @@ Invoke-RestMethod http://localhost:8000/healthz
 次の応答になればAPIは起動している。
 
 ```json
-{"status":"ok"}
+{ "status": "ok" }
 ```
 
 公開Spotの県別監査も実行する。

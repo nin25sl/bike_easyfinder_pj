@@ -147,7 +147,12 @@ def create_app(
     @app.post("/v1/recommendations", response_model=RecommendationResponse)
     def recommendations(payload: RecommendationRequest, request: Request) -> RecommendationResponse:
         enforce_limit(request, "recommendations", 30, 600)
-        spots = repository.nearby_spots(payload.origin, search_radius_km(payload.available_minutes))
+        spots = repository.nearby_spots(
+            payload.origin,
+            search_radius_km(payload.available_minutes),
+            available_minutes=payload.available_minutes,
+            allow_highway=payload.allow_highway,
+        )
         try:
             return engine.recommend(payload, spots)
         except RouteProviderUnavailable as exc:

@@ -4,9 +4,12 @@ from uuid import UUID
 from bike_easyfinder_api.contracts import Coordinate, RecommendationRequest
 from bike_easyfinder_api.providers import ApproximateRouteProvider
 from bike_easyfinder_api.recommendation import (
+    PRESELECTION_TOLERANCE_MINUTES,
+    RETURN_BUFFER_MINUTES,
     RecommendationEngine,
     Spot,
     _approximate_total_minutes,
+    coarse_ranking_parameters,
     search_radius_km,
 )
 
@@ -41,6 +44,23 @@ def request(**overrides) -> RecommendationRequest:
     }
     values.update(overrides)
     return RecommendationRequest.model_validate(values)
+
+
+def test_coarse_ranking_shares_the_approximate_time_constants() -> None:
+    local = coarse_ranking_parameters(False)
+    highway = coarse_ranking_parameters(True)
+    assert local["road_factor"] == 1.22
+    assert local["average_kph"] == 42
+    assert highway["average_kph"] == 55
+    assert local["buffer_minutes"] == RETURN_BUFFER_MINUTES == 15
+    assert local["tolerance_minutes"] == PRESELECTION_TOLERANCE_MINUTES == 90
+    assert local["tolerance_minutes"] > 60
+
+    origin = request().origin
+    distant = make_spot(1, "coast", ("sea",), latitude=34.1, stay_minutes=30)
+    assert _approximate_total_minutes(origin, distant, True) < _approximate_total_minutes(
+        origin, distant, False
+    )
 
 
 def test_search_radius_is_capped_at_250km() -> None:

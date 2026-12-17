@@ -17,7 +17,14 @@ from .contracts import (
     RouteSummary,
     WarningItem,
 )
-from .providers import RouteEstimate, RouteProvider, haversine_km
+from .providers import (
+    HIGHWAY_AVERAGE_KPH,
+    LOCAL_ROAD_AVERAGE_KPH,
+    ROAD_DISTANCE_FACTOR,
+    RouteEstimate,
+    RouteProvider,
+    haversine_km,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +46,19 @@ class Spot:
 
 REACTION_WEIGHTS = {"interested": 15, "not_interested": -30, "visited": -12}
 TIME_WINDOW_TOLERANCES = (15, 30, 45, 60)
+RETURN_BUFFER_MINUTES = 15
+PRESELECTION_TOLERANCE_MINUTES = 90
+MAX_COARSE_CANDIDATES = 100
 MAX_ROUTE_CANDIDATES = 10
+
+
+def coarse_ranking_parameters(allow_highway: bool) -> dict[str, float | int]:
+    return {
+        "road_factor": ROAD_DISTANCE_FACTOR,
+        "average_kph": HIGHWAY_AVERAGE_KPH if allow_highway else LOCAL_ROAD_AVERAGE_KPH,
+        "buffer_minutes": RETURN_BUFFER_MINUTES,
+        "tolerance_minutes": PRESELECTION_TOLERANCE_MINUTES,
+    }
 
 
 def search_radius_km(available_minutes: int) -> float:
@@ -104,10 +123,10 @@ def _diversify(
 def _approximate_total_minutes(
     origin: Coordinate, spot: Spot, allow_highway: bool
 ) -> int:
-    road_km = haversine_km(origin, spot.coordinate) * 1.22
-    average_kph = 55 if allow_highway else 42
+    road_km = haversine_km(origin, spot.coordinate) * ROAD_DISTANCE_FACTOR
+    average_kph = HIGHWAY_AVERAGE_KPH if allow_highway else LOCAL_ROAD_AVERAGE_KPH
     one_way = max(1, math.ceil(road_km / average_kph * 60))
-    return one_way * 2 + spot.stay_minutes + 15
+    return one_way * 2 + spot.stay_minutes + RETURN_BUFFER_MINUTES
 
 
 class RecommendationEngine:
@@ -151,7 +170,7 @@ class RecommendationEngine:
             if route is None:
                 continue
 
-            total = route.outbound_minutes + spot.stay_minutes + route.return_minutes + 15
+            total = route.outbound_minutes + spot.stay_minutes + route.return_minutes + RETURN_BUFFER_MINUTES
             evaluated.append((spot, route, total))
 
         applied_tolerance: int | None = None
