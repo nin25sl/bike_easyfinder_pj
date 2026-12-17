@@ -1,0 +1,736 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0C50D44FB1FED456EC381BFC /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA477732F48D46830B1371E /* AppState.swift */; };
+		2C0087A84A808FC2F5AC0078 /* BikeEasyFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEAF16A7BAD7CBDA38250C77 /* BikeEasyFinderApp.swift */; };
+		453CEA1D5FE53326CBAB3E61 /* ConditionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13A2287C06CC22F2C707B1E /* ConditionsView.swift */; };
+		4B597DCE27C2B36F4B36D899 /* DiscoveryFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D265A408A81566F66D65ED64 /* DiscoveryFlowTests.swift */; };
+		54D7CBB5A63FBF047FFA7317 /* DesignComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0EAAC86F97CAEDD5E30B721 /* DesignComponents.swift */; };
+		56A1091C5A112A357F08EBC9 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D85CF48CB625B3EF4916DC3E /* SearchView.swift */; };
+		571CC2629A531E78F65B1C64 /* TouringSpot.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE463779954A78314CDDF9BD /* TouringSpot.swift */; };
+		652575FBCEABDB61E7E32A9C /* SearchCriteria.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB7A5E4F886C123FC37B64BD /* SearchCriteria.swift */; };
+		67299BAC347B62BCA56F7C17 /* PermissionDeniedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF573589556F1B28BA46CED8 /* PermissionDeniedView.swift */; };
+		6BE59E0464E35038398B5C32 /* TouringSpotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F6E2A41D7FB1F1759D7B5C3 /* TouringSpotTests.swift */; };
+		7E4707250CF6D93B61736308 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDE47D9AAFD7C31C7FBFCE3 /* SearchViewModel.swift */; };
+		7FDA9A0EB00C2EDDBADFCB92 /* SearchViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395ECC7D1728206D15D6FDC5 /* SearchViewModelTests.swift */; };
+		836085A03DBBA4F6E7D95AC6 /* SpotMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9464676526296B83379F7ECD /* SpotMapView.swift */; };
+		9049A4E2D76EC111C9B45161 /* TouringCoast.png in Resources */ = {isa = PBXBuildFile; fileRef = 61AEA154B08991FACE99BCA0 /* TouringCoast.png */; };
+		95DEC7BA7A3AC942192C7A33 /* TouringRoad.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A103B522F4934200F3D41551 /* TouringRoad.jpg */; };
+		9AE207091E7A29ADDCFE6D18 /* InterestedSpotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592523B5E2F938A14C324E18 /* InterestedSpotsView.swift */; };
+		9BC13C70677AFB27E8F67B9F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76948CDF35BDF2EDF37F82F5 /* SettingsView.swift */; };
+		A89CA9933E1591EA19AD3CEA /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03FD47E2D062461DD868A426 /* OnboardingView.swift */; };
+		A927BF951368423A9ED01887 /* SpotDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0521D8D2FF5DB1ACBD03D55F /* SpotDetailView.swift */; };
+		B32C5FE7ED66F5A8D5021BFD /* SpotImagesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A9A931EA1FAC707BF9D01F /* SpotImagesTests.swift */; };
+		C47D1C6363534AC8E7DDA927 /* AppStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57B6A396CAF79179A90FC6A2 /* AppStateTests.swift */; };
+		C64D693C5D18E32476928586 /* ExternalNavigationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A1C8FDA9C302B887AB3458 /* ExternalNavigationService.swift */; };
+		D75F27ED42E16226932809D1 /* RecommendationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34F91888BE6AADAD4CDA2187 /* RecommendationService.swift */; };
+		DC84AAD6CEAD522A92027DA2 /* MockRecommendationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03A4158213467254B0F5BAB1 /* MockRecommendationServiceTests.swift */; };
+		E27920DECD34E6C7F54EDBD8 /* NavigationConfirmationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9EE7472D290E7F6FE8ED94 /* NavigationConfirmationView.swift */; };
+		E810DB076411607F9B86A587 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7208905264B0EF0B78E8B8C8 /* LocationService.swift */; };
+		FE4281ABA4029154D386570F /* RecommendationCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 585493DEDB532D6A4EFB22E0 /* RecommendationCardView.swift */; };
+		FF97F3129B19D33A02C4BF57 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9DC500F5BEEDE28BC961FE2 /* HomeView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0CAC9291FC0656911E161A85 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FDA42F0BB48107A822014073 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 505296FE33B5BDF43671C37C;
+			remoteInfo = BikeEasyFinder;
+		};
+		7F7CDE559961FC8753A0857A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FDA42F0BB48107A822014073 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 505296FE33B5BDF43671C37C;
+			remoteInfo = BikeEasyFinder;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		03A4158213467254B0F5BAB1 /* MockRecommendationServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockRecommendationServiceTests.swift; sourceTree = "<group>"; };
+		03FD47E2D062461DD868A426 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		0521D8D2FF5DB1ACBD03D55F /* SpotDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotDetailView.swift; sourceTree = "<group>"; };
+		0EA477732F48D46830B1371E /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		0F9EE7472D290E7F6FE8ED94 /* NavigationConfirmationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationConfirmationView.swift; sourceTree = "<group>"; };
+		2736BAE552349C4F21FFE02B /* BikeEasyFinderUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BikeEasyFinderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		34F91888BE6AADAD4CDA2187 /* RecommendationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecommendationService.swift; sourceTree = "<group>"; };
+		395ECC7D1728206D15D6FDC5 /* SearchViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModelTests.swift; sourceTree = "<group>"; };
+		3F6E2A41D7FB1F1759D7B5C3 /* TouringSpotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouringSpotTests.swift; sourceTree = "<group>"; };
+		43A9A931EA1FAC707BF9D01F /* SpotImagesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotImagesTests.swift; sourceTree = "<group>"; };
+		57B6A396CAF79179A90FC6A2 /* AppStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStateTests.swift; sourceTree = "<group>"; };
+		585493DEDB532D6A4EFB22E0 /* RecommendationCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecommendationCardView.swift; sourceTree = "<group>"; };
+		592523B5E2F938A14C324E18 /* InterestedSpotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterestedSpotsView.swift; sourceTree = "<group>"; };
+		5DDE47D9AAFD7C31C7FBFCE3 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		61AEA154B08991FACE99BCA0 /* TouringCoast.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = TouringCoast.png; sourceTree = "<group>"; };
+		7208905264B0EF0B78E8B8C8 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		73A1C8FDA9C302B887AB3458 /* ExternalNavigationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalNavigationService.swift; sourceTree = "<group>"; };
+		76948CDF35BDF2EDF37F82F5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		9464676526296B83379F7ECD /* SpotMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotMapView.swift; sourceTree = "<group>"; };
+		A103B522F4934200F3D41551 /* TouringRoad.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = TouringRoad.jpg; sourceTree = "<group>"; };
+		A13339F6A1BA0598E0EECEBC /* BikeEasyFinderTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BikeEasyFinderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0EAAC86F97CAEDD5E30B721 /* DesignComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignComponents.swift; sourceTree = "<group>"; };
+		BEAF16A7BAD7CBDA38250C77 /* BikeEasyFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BikeEasyFinderApp.swift; sourceTree = "<group>"; };
+		C393876E45FCB14C75B03AC3 /* BikeEasyFinder.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BikeEasyFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D265A408A81566F66D65ED64 /* DiscoveryFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveryFlowTests.swift; sourceTree = "<group>"; };
+		D85CF48CB625B3EF4916DC3E /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		D9DC500F5BEEDE28BC961FE2 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		DF573589556F1B28BA46CED8 /* PermissionDeniedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionDeniedView.swift; sourceTree = "<group>"; };
+		EB7A5E4F886C123FC37B64BD /* SearchCriteria.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchCriteria.swift; sourceTree = "<group>"; };
+		F13A2287C06CC22F2C707B1E /* ConditionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConditionsView.swift; sourceTree = "<group>"; };
+		FE463779954A78314CDDF9BD /* TouringSpot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouringSpot.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		10AE723C94743A8E6E86B9D4 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				73A1C8FDA9C302B887AB3458 /* ExternalNavigationService.swift */,
+				7208905264B0EF0B78E8B8C8 /* LocationService.swift */,
+				34F91888BE6AADAD4CDA2187 /* RecommendationService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		1E58B54FF7B632B6850E904A /* Interested */ = {
+			isa = PBXGroup;
+			children = (
+				592523B5E2F938A14C324E18 /* InterestedSpotsView.swift */,
+			);
+			path = Interested;
+			sourceTree = "<group>";
+		};
+		289D291AE5FA68064C5C26A7 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				03FD47E2D062461DD868A426 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		30C1F8AF5FAC18C4CA754C81 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B0EAAC86F97CAEDD5E30B721 /* DesignComponents.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		434DC81BD52C9A802AACEDAA /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				76948CDF35BDF2EDF37F82F5 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		5F4A6EBD74A184936E5271CF /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				DF573589556F1B28BA46CED8 /* PermissionDeniedView.swift */,
+				D85CF48CB625B3EF4916DC3E /* SearchView.swift */,
+				5DDE47D9AAFD7C31C7FBFCE3 /* SearchViewModel.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		6AF961955A9D957A78B36EDD /* BikeEasyFinderTests */ = {
+			isa = PBXGroup;
+			children = (
+				57B6A396CAF79179A90FC6A2 /* AppStateTests.swift */,
+				03A4158213467254B0F5BAB1 /* MockRecommendationServiceTests.swift */,
+				395ECC7D1728206D15D6FDC5 /* SearchViewModelTests.swift */,
+				43A9A931EA1FAC707BF9D01F /* SpotImagesTests.swift */,
+				3F6E2A41D7FB1F1759D7B5C3 /* TouringSpotTests.swift */,
+			);
+			path = BikeEasyFinderTests;
+			sourceTree = "<group>";
+		};
+		6F8D1581D4419D28FF1DDC2A /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				61AEA154B08991FACE99BCA0 /* TouringCoast.png */,
+				A103B522F4934200F3D41551 /* TouringRoad.jpg */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
+		70F4099B33216819F10DB302 = {
+			isa = PBXGroup;
+			children = (
+				BCB8F5F6604B11D1DC6B2A35 /* BikeEasyFinder */,
+				6AF961955A9D957A78B36EDD /* BikeEasyFinderTests */,
+				D96D1918EF33C9EA0182AF4E /* BikeEasyFinderUITests */,
+				9F7CA523512D4836BB83CE4C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7C8C3A93F64378922C59DD2F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0EA477732F48D46830B1371E /* AppState.swift */,
+				EB7A5E4F886C123FC37B64BD /* SearchCriteria.swift */,
+				FE463779954A78314CDDF9BD /* TouringSpot.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9F7CA523512D4836BB83CE4C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C393876E45FCB14C75B03AC3 /* BikeEasyFinder.app */,
+				A13339F6A1BA0598E0EECEBC /* BikeEasyFinderTests.xctest */,
+				2736BAE552349C4F21FFE02B /* BikeEasyFinderUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A984F1F6F7EA4AA7F0151D27 /* Recommendation */ = {
+			isa = PBXGroup;
+			children = (
+				585493DEDB532D6A4EFB22E0 /* RecommendationCardView.swift */,
+			);
+			path = Recommendation;
+			sourceTree = "<group>";
+		};
+		BCB8F5F6604B11D1DC6B2A35 /* BikeEasyFinder */ = {
+			isa = PBXGroup;
+			children = (
+				CB08BF371D1DBB8469A0C9C9 /* App */,
+				CC40382DD5A8713975C36201 /* Features */,
+				7C8C3A93F64378922C59DD2F /* Models */,
+				D41D8B96BD060389519FD825 /* Resources */,
+				10AE723C94743A8E6E86B9D4 /* Services */,
+			);
+			path = BikeEasyFinder;
+			sourceTree = "<group>";
+		};
+		CB08BF371D1DBB8469A0C9C9 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BEAF16A7BAD7CBDA38250C77 /* BikeEasyFinderApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CC40382DD5A8713975C36201 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				E10F28ACAF2A162A4192BC88 /* Conditions */,
+				FC1B494919AC65898E1110BA /* Home */,
+				1E58B54FF7B632B6850E904A /* Interested */,
+				E6FAC64796ACE86C356E267B /* Navigation */,
+				289D291AE5FA68064C5C26A7 /* Onboarding */,
+				A984F1F6F7EA4AA7F0151D27 /* Recommendation */,
+				5F4A6EBD74A184936E5271CF /* Search */,
+				434DC81BD52C9A802AACEDAA /* Settings */,
+				30C1F8AF5FAC18C4CA754C81 /* Shared */,
+				F45407C4E53B61BBE416CF90 /* Spot */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		D41D8B96BD060389519FD825 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6F8D1581D4419D28FF1DDC2A /* Images */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D96D1918EF33C9EA0182AF4E /* BikeEasyFinderUITests */ = {
+			isa = PBXGroup;
+			children = (
+				D265A408A81566F66D65ED64 /* DiscoveryFlowTests.swift */,
+			);
+			path = BikeEasyFinderUITests;
+			sourceTree = "<group>";
+		};
+		E10F28ACAF2A162A4192BC88 /* Conditions */ = {
+			isa = PBXGroup;
+			children = (
+				F13A2287C06CC22F2C707B1E /* ConditionsView.swift */,
+			);
+			path = Conditions;
+			sourceTree = "<group>";
+		};
+		E6FAC64796ACE86C356E267B /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				0F9EE7472D290E7F6FE8ED94 /* NavigationConfirmationView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		F45407C4E53B61BBE416CF90 /* Spot */ = {
+			isa = PBXGroup;
+			children = (
+				0521D8D2FF5DB1ACBD03D55F /* SpotDetailView.swift */,
+				9464676526296B83379F7ECD /* SpotMapView.swift */,
+			);
+			path = Spot;
+			sourceTree = "<group>";
+		};
+		FC1B494919AC65898E1110BA /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				D9DC500F5BEEDE28BC961FE2 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		257EE1215A0FF7E0E4CC25E2 /* BikeEasyFinderUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14AE7E01603EB7255D9A164D /* Build configuration list for PBXNativeTarget "BikeEasyFinderUITests" */;
+			buildPhases = (
+				74C677DC279FAA7D77029308 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7388E71A0848AC913461DEE7 /* PBXTargetDependency */,
+			);
+			name = BikeEasyFinderUITests;
+			packageProductDependencies = (
+			);
+			productName = BikeEasyFinderUITests;
+			productReference = 2736BAE552349C4F21FFE02B /* BikeEasyFinderUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		505296FE33B5BDF43671C37C /* BikeEasyFinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D615952E140BB514886C1194 /* Build configuration list for PBXNativeTarget "BikeEasyFinder" */;
+			buildPhases = (
+				49D43A3B9509C2876C848649 /* Sources */,
+				257D407FC8E5A2610E67DD78 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BikeEasyFinder;
+			packageProductDependencies = (
+			);
+			productName = BikeEasyFinder;
+			productReference = C393876E45FCB14C75B03AC3 /* BikeEasyFinder.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FF020601FFA123C214BC9C43 /* BikeEasyFinderTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1F86E9DF7685B22AB19C593 /* Build configuration list for PBXNativeTarget "BikeEasyFinderTests" */;
+			buildPhases = (
+				59681D413AA7E6436FAF97D8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0B4AD244066FA010D10065D /* PBXTargetDependency */,
+			);
+			name = BikeEasyFinderTests;
+			packageProductDependencies = (
+			);
+			productName = BikeEasyFinderTests;
+			productReference = A13339F6A1BA0598E0EECEBC /* BikeEasyFinderTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FDA42F0BB48107A822014073 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					257EE1215A0FF7E0E4CC25E2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+						TestTargetID = 505296FE33B5BDF43671C37C;
+					};
+					505296FE33B5BDF43671C37C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					FF020601FFA123C214BC9C43 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EFE8C0E82148E72DB5408999 /* Build configuration list for PBXProject "BikeEasyFinder" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 70F4099B33216819F10DB302;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9F7CA523512D4836BB83CE4C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				505296FE33B5BDF43671C37C /* BikeEasyFinder */,
+				FF020601FFA123C214BC9C43 /* BikeEasyFinderTests */,
+				257EE1215A0FF7E0E4CC25E2 /* BikeEasyFinderUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		257D407FC8E5A2610E67DD78 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9049A4E2D76EC111C9B45161 /* TouringCoast.png in Resources */,
+				95DEC7BA7A3AC942192C7A33 /* TouringRoad.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		49D43A3B9509C2876C848649 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C50D44FB1FED456EC381BFC /* AppState.swift in Sources */,
+				2C0087A84A808FC2F5AC0078 /* BikeEasyFinderApp.swift in Sources */,
+				453CEA1D5FE53326CBAB3E61 /* ConditionsView.swift in Sources */,
+				54D7CBB5A63FBF047FFA7317 /* DesignComponents.swift in Sources */,
+				C64D693C5D18E32476928586 /* ExternalNavigationService.swift in Sources */,
+				FF97F3129B19D33A02C4BF57 /* HomeView.swift in Sources */,
+				9AE207091E7A29ADDCFE6D18 /* InterestedSpotsView.swift in Sources */,
+				E810DB076411607F9B86A587 /* LocationService.swift in Sources */,
+				E27920DECD34E6C7F54EDBD8 /* NavigationConfirmationView.swift in Sources */,
+				A89CA9933E1591EA19AD3CEA /* OnboardingView.swift in Sources */,
+				67299BAC347B62BCA56F7C17 /* PermissionDeniedView.swift in Sources */,
+				FE4281ABA4029154D386570F /* RecommendationCardView.swift in Sources */,
+				D75F27ED42E16226932809D1 /* RecommendationService.swift in Sources */,
+				652575FBCEABDB61E7E32A9C /* SearchCriteria.swift in Sources */,
+				56A1091C5A112A357F08EBC9 /* SearchView.swift in Sources */,
+				7E4707250CF6D93B61736308 /* SearchViewModel.swift in Sources */,
+				9BC13C70677AFB27E8F67B9F /* SettingsView.swift in Sources */,
+				A927BF951368423A9ED01887 /* SpotDetailView.swift in Sources */,
+				836085A03DBBA4F6E7D95AC6 /* SpotMapView.swift in Sources */,
+				571CC2629A531E78F65B1C64 /* TouringSpot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		59681D413AA7E6436FAF97D8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C47D1C6363534AC8E7DDA927 /* AppStateTests.swift in Sources */,
+				DC84AAD6CEAD522A92027DA2 /* MockRecommendationServiceTests.swift in Sources */,
+				7FDA9A0EB00C2EDDBADFCB92 /* SearchViewModelTests.swift in Sources */,
+				B32C5FE7ED66F5A8D5021BFD /* SpotImagesTests.swift in Sources */,
+				6BE59E0464E35038398B5C32 /* TouringSpotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		74C677DC279FAA7D77029308 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B597DCE27C2B36F4B36D899 /* DiscoveryFlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7388E71A0848AC913461DEE7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 505296FE33B5BDF43671C37C /* BikeEasyFinder */;
+			targetProxy = 0CAC9291FC0656911E161A85 /* PBXContainerItemProxy */;
+		};
+		C0B4AD244066FA010D10065D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 505296FE33B5BDF43671C37C /* BikeEasyFinder */;
+			targetProxy = 7F7CDE559961FC8753A0857A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		05166ED15FF4DFB1C889406C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bikeeasyfinder.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BikeEasyFinder;
+			};
+			name = Release;
+		};
+		523B96BF030C1A2F097B223B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		63E3781532B7C5007F5A9246 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bikeeasyfinder.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BikeEasyFinder.app/BikeEasyFinder";
+			};
+			name = Release;
+		};
+		643E377878D390132F928A13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = BikeEasyFinder/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bikeeasyfinder.app;
+				PRODUCT_NAME = BikeEasyFinder;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6BB712C2E799B72DCDD9377F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bikeeasyfinder.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BikeEasyFinder.app/BikeEasyFinder";
+			};
+			name = Debug;
+		};
+		740FDE16B702321C9CBF86BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bikeeasyfinder.app.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = BikeEasyFinder;
+			};
+			name = Debug;
+		};
+		A37EAB3C9AA7294A55662AC5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		A3C7E9F5F69308F6AFAB3BCF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = BikeEasyFinder/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bikeeasyfinder.app;
+				PRODUCT_NAME = BikeEasyFinder;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		14AE7E01603EB7255D9A164D /* Build configuration list for PBXNativeTarget "BikeEasyFinderUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				740FDE16B702321C9CBF86BF /* Debug */,
+				05166ED15FF4DFB1C889406C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B1F86E9DF7685B22AB19C593 /* Build configuration list for PBXNativeTarget "BikeEasyFinderTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6BB712C2E799B72DCDD9377F /* Debug */,
+				63E3781532B7C5007F5A9246 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D615952E140BB514886C1194 /* Build configuration list for PBXNativeTarget "BikeEasyFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				643E377878D390132F928A13 /* Debug */,
+				A3C7E9F5F69308F6AFAB3BCF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EFE8C0E82148E72DB5408999 /* Build configuration list for PBXProject "BikeEasyFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				523B96BF030C1A2F097B223B /* Debug */,
+				A37EAB3C9AA7294A55662AC5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FDA42F0BB48107A822014073 /* Project object */;
+}

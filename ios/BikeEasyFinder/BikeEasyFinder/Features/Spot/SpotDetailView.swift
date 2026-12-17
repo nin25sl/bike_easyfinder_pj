@@ -14,7 +14,7 @@ struct SpotDetailView: View {
                 SpotHero(spot: spot)
 
                 Text(spot.summary)
-                    .font(.body)
+                    .font(AppTypography.font(.body))
 
                 TimeSummary(spot: spot)
 
@@ -24,7 +24,7 @@ struct SpotDetailView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("現地情報")
-                        .font(.title3.bold())
+                        .font(AppTypography.font(.title3, weight: .bold))
                     Label(spot.motorcycleParkingNote, systemImage: "parkingsign.circle")
                     Label(
                         "概算距離 \(spot.distanceKilometers, specifier: "%.0f")km",
@@ -40,7 +40,7 @@ struct SpotDetailView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("情報の根拠")
-                        .font(.headline)
+                        .font(AppTypography.font(.headline))
                     LabeledContent("出典", value: spot.sourceLabel)
                     LabeledContent(
                         "最終確認",
@@ -50,7 +50,7 @@ struct SpotDetailView: View {
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("この候補について")
-                        .font(.headline)
+                        .font(AppTypography.font(.headline))
                     ForEach(SpotReaction.allCases) { option in
                         Button {
                             onReact(option)

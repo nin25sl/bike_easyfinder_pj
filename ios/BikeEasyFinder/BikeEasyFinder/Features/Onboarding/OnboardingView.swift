@@ -33,7 +33,7 @@ struct OnboardingView: View {
                 )
 
                 NavigationLink("プライバシーポリシー", destination: PrivacyPolicyView())
-                    .font(.footnote)
+                    .font(AppTypography.font(.footnote))
                     .frame(maxWidth: .infinity)
             }
             .padding()
@@ -51,10 +51,10 @@ struct OnboardingView: View {
                 .foregroundStyle(AppTheme.brand)
                 .accessibilityHidden(true)
             Text("今の時間に\nちょうどいい行き先を")
-                .font(.largeTitle.bold())
+                .font(AppTypography.font(.largeTitle, weight: .bold))
                 .fixedSize(horizontal: false, vertical: true)
             Text("Bike EasyFinder")
-                .font(.headline)
+                .font(AppTypography.font(.headline))
                 .foregroundStyle(.secondary)
         }
         .padding(.top, 36)
@@ -63,12 +63,12 @@ struct OnboardingView: View {
     private func feature(icon: String, title: String, message: String) -> some View {
         HStack(alignment: .top, spacing: 16) {
             Image(systemName: icon)
-                .font(.title2)
+                .font(AppTypography.font(.title2))
                 .foregroundStyle(AppTheme.brand)
                 .frame(width: 34)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.headline)
+                Text(title).font(AppTypography.font(.headline))
                 Text(message).foregroundStyle(.secondary)
             }
         }

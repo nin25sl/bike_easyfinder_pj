@@ -11,11 +11,13 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("今日はどれくらい走る？")
-                        .font(.largeTitle.bold())
-                    Text("現在地は提案を始めるときに取得します。前回の位置は保存しません。")
+                    Text("まだ知らない、\n好きな景色に出会おう。")
+                        .font(AppTypography.font(.largeTitle, weight: .bold))
+                    Text("気になる場所を見つけたら、右へスワイプ。\n次のツーリングを、直感で。")
                         .foregroundStyle(.secondary)
                 }
+
+                SpotHero(spot: Array<TouringSpot>.demoSpots[0], height: 300)
 
                 if let criteria = appState.lastCriteria {
                     previousCriteriaCard(criteria)
@@ -30,14 +32,14 @@ struct HomeView: View {
                 Button(action: onShowInterested) {
                     HStack(spacing: 14) {
                         Image(systemName: "heart.fill")
-                            .font(.title2)
+                            .font(AppTypography.font(.title2))
                             .foregroundStyle(AppTheme.brand)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("興味ありを見る")
-                                .font(.headline)
+                                .font(AppTypography.font(.headline))
                                 .foregroundStyle(.primary)
                             Text("保存中 \(appState.savedSpots.count)件")
-                                .font(.subheadline)
+                                .font(AppTypography.font(.subheadline))
                                 .foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -53,7 +55,9 @@ struct HomeView: View {
             .padding()
         }
         .navigationTitle("Bike EasyFinder")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .principal) { BrandHeading() }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("設定", systemImage: "gearshape", action: onShowSettings)
             }
@@ -61,7 +65,7 @@ struct HomeView: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
                 PrimaryBottomAction(
-                    title: appState.lastCriteria == nil ? "条件を決める" : "前回の条件で提案を受ける",
+                    title: appState.lastCriteria == nil ? "ぴったりの場所を探す" : "前回の条件で探す",
                     systemImage: "location.fill",
                     action: appState.lastCriteria == nil ? onChangeConditions : onStartWithPrevious
                 )
@@ -78,7 +82,7 @@ struct HomeView: View {
     private func previousCriteriaCard(_ criteria: SearchCriteria) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("前回の条件")
-                .font(.headline)
+                .font(AppTypography.font(.headline))
             Label(criteria.durationLabel, systemImage: "clock")
             Label(criteria.interestsLabel, systemImage: "sparkles")
             Label("高速道路：\(criteria.highwayLabel)", systemImage: "road.lanes")

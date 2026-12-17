@@ -1,0 +1,352 @@
+{
+  "fukuoka": [
+    {
+      "name": "福岡市役所",
+      "latitude": 33.59,
+      "longitude": 130.4016667,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "40133"
+    },
+    {
+      "name": "福岡市博多区役所",
+      "latitude": 33.59089486,
+      "longitude": 130.41435382,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "40132"
+    },
+    {
+      "name": "東峰村役場",
+      "latitude": 33.39730799,
+      "longitude": 130.8701114,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%9D%B1%E5%B3%B0%E6%9D%91%E5%BD%B9%E5%A0%B4",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "40448"
+    },
+    {
+      "name": "志賀島郵便局",
+      "latitude": 33.66288835,
+      "longitude": 130.3120909,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BF%97%E8%B3%80%E5%B3%B6%E9%83%B5%E4%BE%BF%E5%B1%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "40131"
+    },
+    {
+      "name": "北九州市役所",
+      "latitude": 33.88340966,
+      "longitude": 130.875222,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%8C%97%E4%B9%9D%E5%B7%9E%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "40106"
+    },
+    {
+      "name": "久留米市役所",
+      "latitude": 33.31924803,
+      "longitude": 130.508356,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "40203"
+    }
+  ],
+  "saga": [
+    {
+      "name": "佐賀市役所",
+      "latitude": 33.26351168,
+      "longitude": 130.3008811,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BD%90%E8%B3%80%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "41201"
+    },
+    {
+      "name": "佐賀県庁舎",
+      "latitude": 33.24935118,
+      "longitude": 130.29879185,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BD%90%E8%B3%80%E7%9C%8C%E5%BA%81%E8%88%8E",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "41201"
+    },
+    {
+      "name": "三瀬郵便局",
+      "latitude": 33.43003456,
+      "longitude": 130.2781196,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%B8%89%E7%80%AC%E9%83%B5%E4%BE%BF%E5%B1%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "41201"
+    },
+    {
+      "name": "呼子郵便局",
+      "latitude": 33.53630791,
+      "longitude": 129.89181604,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%91%BC%E5%AD%90%E9%83%B5%E4%BE%BF%E5%B1%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "41202"
+    },
+    {
+      "name": "鳥栖市役所",
+      "latitude": 33.37806095,
+      "longitude": 130.50502542,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%B3%A5%E6%A0%96%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "41203"
+    },
+    {
+      "name": "唐津市役所",
+      "latitude": 33.44980122,
+      "longitude": 129.96768019,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%94%90%E6%B4%A5%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "41202"
+    }
+  ],
+  "nagasaki": [
+    {
+      "name": "長崎市役所",
+      "latitude": 32.74952675,
+      "longitude": 129.87981149,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%95%B7%E5%B4%8E%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "42201"
+    },
+    {
+      "name": "長崎県庁舎",
+      "latitude": 32.75003952,
+      "longitude": 129.8672514,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%95%B7%E5%B4%8E%E7%9C%8C%E5%BA%81%E8%88%8E",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "42201"
+    },
+    {
+      "name": "雲仙郵便局",
+      "latitude": 32.738035,
+      "longitude": 130.2614719,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9B%B2%E4%BB%99%E9%83%B5%E4%BE%BF%E5%B1%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "42213"
+    },
+    {
+      "name": "西海市役所",
+      "latitude": 32.93305556,
+      "longitude": 129.6430556,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%A5%BF%E6%B5%B7%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "42212"
+    },
+    {
+      "name": "佐世保市役所",
+      "latitude": 33.17992139,
+      "longitude": 129.71508935,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BD%90%E4%B8%96%E4%BF%9D%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "42202"
+    },
+    {
+      "name": "諫早市役所",
+      "latitude": 32.84343058,
+      "longitude": 130.05316104,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%AB%AB%E6%97%A9%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "42204"
+    }
+  ],
+  "kumamoto": [
+    {
+      "name": "熊本市役所",
+      "latitude": 32.80333333,
+      "longitude": 130.7080556,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "43101"
+    },
+    {
+      "name": "熊本県庁舎",
+      "latitude": 32.7898,
+      "longitude": 130.74158447,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E7%86%8A%E6%9C%AC%E7%9C%8C%E5%BA%81%E8%88%8E",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "43101"
+    },
+    {
+      "name": "五木村役場",
+      "latitude": 32.39734389,
+      "longitude": 130.82781559,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%94%E6%9C%A8%E6%9D%91%E5%BD%B9%E5%A0%B4",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "43511"
+    },
+    {
+      "name": "天草市役所",
+      "latitude": 32.45892174,
+      "longitude": 130.19345779,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A9%E8%8D%89%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "43215"
+    },
+    {
+      "name": "八代市役所",
+      "latitude": 32.50749838,
+      "longitude": 130.60180831,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%85%AB%E4%BB%A3%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "43202"
+    },
+    {
+      "name": "人吉市役所",
+      "latitude": 32.20563314,
+      "longitude": 130.76015713,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BA%BA%E5%90%89%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "43203"
+    }
+  ],
+  "oita": [
+    {
+      "name": "大分市役所",
+      "latitude": 33.23944444,
+      "longitude": 131.6097222,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E5%88%86%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "44201"
+    },
+    {
+      "name": "大分県庁舎",
+      "latitude": 33.23812986,
+      "longitude": 131.61264456,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%A4%A7%E5%88%86%E7%9C%8C%E5%BA%81%E8%88%8E",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "44201"
+    },
+    {
+      "name": "九重町役場",
+      "latitude": 33.22833333,
+      "longitude": 131.1888889,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%B9%9D%E9%87%8D%E7%94%BA%E5%BD%B9%E5%A0%B4",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "44461"
+    },
+    {
+      "name": "佐賀関郵便局",
+      "latitude": 33.24749556,
+      "longitude": 131.8762533,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%BD%90%E8%B3%80%E9%96%A2%E9%83%B5%E4%BE%BF%E5%B1%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "44201"
+    },
+    {
+      "name": "別府市役所",
+      "latitude": 33.28472222,
+      "longitude": 131.4911111,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%88%A5%E5%BA%9C%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "44202"
+    },
+    {
+      "name": "中津市役所",
+      "latitude": 33.59833333,
+      "longitude": 131.1883333,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E4%B8%AD%E6%B4%A5%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "44203"
+    }
+  ],
+  "miyazaki": [
+    {
+      "name": "宮崎市役所",
+      "latitude": 31.90768065,
+      "longitude": 131.42029155,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%AE%AE%E5%B4%8E%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "45201"
+    },
+    {
+      "name": "宮崎県庁舎",
+      "latitude": 31.91103415,
+      "longitude": 131.42388686,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%AE%AE%E5%B4%8E%E7%9C%8C%E5%BA%81%E8%88%8E",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "45201"
+    },
+    {
+      "name": "椎葉村役場",
+      "latitude": 32.46731139,
+      "longitude": 131.1582747,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%A4%8E%E8%91%89%E6%9D%91%E5%BD%B9%E5%A0%B4",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "45430"
+    },
+    {
+      "name": "青島郵便局",
+      "latitude": 31.79584808,
+      "longitude": 131.46992769,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9D%92%E5%B3%B6%E9%83%B5%E4%BE%BF%E5%B1%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "45201"
+    },
+    {
+      "name": "延岡市役所",
+      "latitude": 32.58217616,
+      "longitude": 131.6650752,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E5%BB%B6%E5%B2%A1%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "45203"
+    },
+    {
+      "name": "都城市役所",
+      "latitude": 31.71955875,
+      "longitude": 131.06140395,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%83%BD%E5%9F%8E%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "45202"
+    }
+  ],
+  "kagoshima": [
+    {
+      "name": "鹿児島市役所",
+      "latitude": 31.59686099,
+      "longitude": 130.55702451,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%B9%BF%E5%85%90%E5%B3%B6%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "46201"
+    },
+    {
+      "name": "鹿児島県庁舎",
+      "latitude": 31.56017126,
+      "longitude": 130.55802486,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%BA%81%E8%88%8E",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "46201"
+    },
+    {
+      "name": "霧島神宮前郵便局",
+      "latitude": 31.85394444,
+      "longitude": 130.8698889,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9C%A7%E5%B3%B6%E7%A5%9E%E5%AE%AE%E5%89%8D%E9%83%B5%E4%BE%BF%E5%B1%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "46218"
+    },
+    {
+      "name": "指宿市役所",
+      "latitude": 31.25277778,
+      "longitude": 130.6330556,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E6%8C%87%E5%AE%BF%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "46210"
+    },
+    {
+      "name": "薩摩川内市役所",
+      "latitude": 31.81333333,
+      "longitude": 130.3041667,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E8%96%A9%E6%91%A9%E5%B7%9D%E5%86%85%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "46215"
+    },
+    {
+      "name": "霧島市役所",
+      "latitude": 31.74087651,
+      "longitude": 130.76329161,
+      "source_url": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9C%A7%E5%B3%B6%E5%B8%82%E5%BD%B9%E6%89%80",
+      "source": "国土地理院 地理院地図 住所検索",
+      "address_code": "46218"
+    }
+  ]
+}

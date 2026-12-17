@@ -20,6 +20,7 @@ targets:
       - path: BikeEasyFinder
         excludes:
           - Resources/Info.plist
+          - "**/*.md"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.bikeeasyfinder.app
@@ -32,6 +33,7 @@ targets:
     scheme:
       testTargets:
         - BikeEasyFinderTests
+        - BikeEasyFinderUITests
 
   BikeEasyFinderTests:
     type: bundle.unit-test
@@ -43,4 +45,16 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.bikeeasyfinder.app.tests
+        GENERATE_INFOPLIST_FILE: true
+
+  BikeEasyFinderUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: BikeEasyFinderUITests
+    dependencies:
+      - target: BikeEasyFinder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bikeeasyfinder.app.uitests
         GENERATE_INFOPLIST_FILE: true

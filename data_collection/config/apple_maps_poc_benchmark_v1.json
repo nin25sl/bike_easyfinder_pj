@@ -1,0 +1,256 @@
+{
+  "groups": [
+    {
+      "group_id": "fukuoka-allowed",
+      "route_ids": [
+        "fukuoka-01",
+        "fukuoka-05",
+        "fukuoka-09",
+        "fukuoka-13",
+        "fukuoka-17"
+      ],
+      "highway_allowed": true,
+      "stay_seconds": {
+        "fukuoka-01": 1800,
+        "fukuoka-05": 1800,
+        "fukuoka-09": 1800,
+        "fukuoka-13": 1800,
+        "fukuoka-17": 1800
+      }
+    },
+    {
+      "group_id": "fukuoka-avoided",
+      "route_ids": [
+        "fukuoka-02",
+        "fukuoka-06",
+        "fukuoka-10",
+        "fukuoka-14",
+        "fukuoka-18"
+      ],
+      "highway_allowed": false,
+      "stay_seconds": {
+        "fukuoka-02": 1800,
+        "fukuoka-06": 1800,
+        "fukuoka-10": 1800,
+        "fukuoka-14": 1800,
+        "fukuoka-18": 1800
+      }
+    },
+    {
+      "group_id": "saga-allowed",
+      "route_ids": [
+        "saga-01",
+        "saga-05",
+        "saga-09",
+        "saga-13",
+        "saga-17"
+      ],
+      "highway_allowed": true,
+      "stay_seconds": {
+        "saga-01": 1800,
+        "saga-05": 1800,
+        "saga-09": 1800,
+        "saga-13": 1800,
+        "saga-17": 1800
+      }
+    },
+    {
+      "group_id": "saga-avoided",
+      "route_ids": [
+        "saga-02",
+        "saga-06",
+        "saga-10",
+        "saga-14",
+        "saga-18"
+      ],
+      "highway_allowed": false,
+      "stay_seconds": {
+        "saga-02": 1800,
+        "saga-06": 1800,
+        "saga-10": 1800,
+        "saga-14": 1800,
+        "saga-18": 1800
+      }
+    },
+    {
+      "group_id": "nagasaki-allowed",
+      "route_ids": [
+        "nagasaki-01",
+        "nagasaki-05",
+        "nagasaki-09",
+        "nagasaki-13",
+        "nagasaki-17"
+      ],
+      "highway_allowed": true,
+      "stay_seconds": {
+        "nagasaki-01": 1800,
+        "nagasaki-05": 1800,
+        "nagasaki-09": 1800,
+        "nagasaki-13": 1800,
+        "nagasaki-17": 1800
+      }
+    },
+    {
+      "group_id": "nagasaki-avoided",
+      "route_ids": [
+        "nagasaki-02",
+        "nagasaki-06",
+        "nagasaki-10",
+        "nagasaki-14",
+        "nagasaki-18"
+      ],
+      "highway_allowed": false,
+      "stay_seconds": {
+        "nagasaki-02": 1800,
+        "nagasaki-06": 1800,
+        "nagasaki-10": 1800,
+        "nagasaki-14": 1800,
+        "nagasaki-18": 1800
+      }
+    },
+    {
+      "group_id": "kumamoto-allowed",
+      "route_ids": [
+        "kumamoto-01",
+        "kumamoto-05",
+        "kumamoto-09",
+        "kumamoto-13",
+        "kumamoto-17"
+      ],
+      "highway_allowed": true,
+      "stay_seconds": {
+        "kumamoto-01": 1800,
+        "kumamoto-05": 1800,
+        "kumamoto-09": 1800,
+        "kumamoto-13": 1800,
+        "kumamoto-17": 1800
+      }
+    },
+    {
+      "group_id": "kumamoto-avoided",
+      "route_ids": [
+        "kumamoto-02",
+        "kumamoto-06",
+        "kumamoto-10",
+        "kumamoto-14",
+        "kumamoto-18"
+      ],
+      "highway_allowed": false,
+      "stay_seconds": {
+        "kumamoto-02": 1800,
+        "kumamoto-06": 1800,
+        "kumamoto-10": 1800,
+        "kumamoto-14": 1800,
+        "kumamoto-18": 1800
+      }
+    },
+    {
+      "group_id": "oita-allowed",
+      "route_ids": [
+        "oita-01",
+        "oita-05",
+        "oita-09",
+        "oita-13",
+        "oita-17"
+      ],
+      "highway_allowed": true,
+      "stay_seconds": {
+        "oita-01": 1800,
+        "oita-05": 1800,
+        "oita-09": 1800,
+        "oita-13": 1800,
+        "oita-17": 1800
+      }
+    },
+    {
+      "group_id": "oita-avoided",
+      "route_ids": [
+        "oita-02",
+        "oita-06",
+        "oita-10",
+        "oita-14",
+        "oita-18"
+      ],
+      "highway_allowed": false,
+      "stay_seconds": {
+        "oita-02": 1800,
+        "oita-06": 1800,
+        "oita-10": 1800,
+        "oita-14": 1800,
+        "oita-18": 1800
+      }
+    },
+    {
+      "group_id": "miyazaki-allowed",
+      "route_ids": [
+        "miyazaki-01",
+        "miyazaki-05",
+        "miyazaki-09",
+        "miyazaki-13",
+        "miyazaki-17"
+      ],
+      "highway_allowed": true,
+      "stay_seconds": {
+        "miyazaki-01": 1800,
+        "miyazaki-05": 1800,
+        "miyazaki-09": 1800,
+        "miyazaki-13": 1800,
+        "miyazaki-17": 1800
+      }
+    },
+    {
+      "group_id": "miyazaki-avoided",
+      "route_ids": [
+        "miyazaki-02",
+        "miyazaki-06",
+        "miyazaki-10",
+        "miyazaki-14",
+        "miyazaki-18"
+      ],
+      "highway_allowed": false,
+      "stay_seconds": {
+        "miyazaki-02": 1800,
+        "miyazaki-06": 1800,
+        "miyazaki-10": 1800,
+        "miyazaki-14": 1800,
+        "miyazaki-18": 1800
+      }
+    },
+    {
+      "group_id": "kagoshima-allowed",
+      "route_ids": [
+        "kagoshima-01",
+        "kagoshima-05",
+        "kagoshima-09",
+        "kagoshima-13",
+        "kagoshima-17"
+      ],
+      "highway_allowed": true,
+      "stay_seconds": {
+        "kagoshima-01": 1800,
+        "kagoshima-05": 1800,
+        "kagoshima-09": 1800,
+        "kagoshima-13": 1800,
+        "kagoshima-17": 1800
+      }
+    },
+    {
+      "group_id": "kagoshima-avoided",
+      "route_ids": [
+        "kagoshima-02",
+        "kagoshima-06",
+        "kagoshima-10",
+        "kagoshima-14",
+        "kagoshima-18"
+      ],
+      "highway_allowed": false,
+      "stay_seconds": {
+        "kagoshima-02": 1800,
+        "kagoshima-06": 1800,
+        "kagoshima-10": 1800,
+        "kagoshima-14": 1800,
+        "kagoshima-18": 1800
+      }
+    }
+  ]
+}

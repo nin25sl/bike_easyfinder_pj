@@ -1,9 +1,70 @@
 import SwiftUI
+import UIKit
+import CoreText
 
 enum AppTheme {
-    static let brand = Color(red: 0.05, green: 0.34, blue: 0.32)
-    static let brandSoft = Color(red: 0.86, green: 0.94, blue: 0.91)
+    static let brand = Color(red: 0.90, green: 0.16, blue: 0.34)
+    static let coral = Color(red: 1, green: 0.38, blue: 0.34)
+    static let brandSoft = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.24, green: 0.09, blue: 0.14, alpha: 1)
+            : UIColor(red: 1, green: 0.94, blue: 0.95, alpha: 1)
+    })
     static let cardBackground = Color(uiColor: .secondarySystemBackground)
+    static let gradient = LinearGradient(colors: [brand, coral], startPoint: .leading, endPoint: .trailing)
+}
+
+/// Licensed font files can be bundled in Resources/Fonts. Until supplied, use Dynamic Type system fonts.
+enum AppTypography {
+    static func registerBundledFonts() {
+        for ext in ["otf", "ttf"] {
+            for url in Bundle.main.urls(forResourcesWithExtension: ext, subdirectory: nil) ?? [] {
+                CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+            }
+        }
+    }
+
+    static func font(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> Font {
+        let uiStyle: UIFont.TextStyle
+        switch style {
+        case .largeTitle: uiStyle = .largeTitle
+        case .title: uiStyle = .title1
+        case .title2: uiStyle = .title2
+        case .title3: uiStyle = .title3
+        case .headline: uiStyle = .headline
+        case .subheadline: uiStyle = .subheadline
+        case .footnote: uiStyle = .footnote
+        case .caption: uiStyle = .caption1
+        case .caption2: uiStyle = .caption2
+        default: uiStyle = .body
+        }
+        let names: [String]
+        switch weight {
+        case .bold, .heavy, .black: names = ["ProximaNova-Bold", "ProximaNovaA-Bold"]
+        case .semibold, .medium: names = ["ProximaNova-Semibold", "ProximaNovaA-Semibold"]
+        default: names = ["ProximaNova-Regular", "ProximaNovaA-Regular"]
+        }
+        if let name = names.first(where: { UIFont(name: $0, size: 17) != nil }) {
+            let size = UIFont.preferredFont(forTextStyle: uiStyle,
+                compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)).pointSize
+            return .custom(name, size: size, relativeTo: style)
+        }
+        return .system(style, design: .default, weight: weight)
+    }
+}
+
+struct BrandHeading: View {
+    var body: some View {
+        HStack(spacing: 7) {
+            Image(systemName: "location.north.circle.fill")
+                .foregroundStyle(AppTheme.gradient)
+            Text("easyfinder")
+                .foregroundStyle(AppTheme.brand)
+                .tracking(-0.8)
+        }
+        .font(AppTypography.font(.title2, weight: .bold))
+        .accessibilityLabel("Bike EasyFinder")
+    }
 }
 
 struct ChoiceChip: View {
@@ -16,22 +77,20 @@ struct ChoiceChip: View {
             HStack(spacing: 6) {
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .font(.caption.bold())
+                        .font(AppTypography.font(.caption, weight: .bold))
                 }
                 Text(title)
-                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(isSelected ? Color.white : Color.primary)
+            .font(AppTypography.font(.subheadline, weight: .semibold))
+            .foregroundStyle(isSelected ? AppTheme.brand : Color.primary)
             .frame(maxWidth: .infinity, minHeight: 44)
             .padding(.horizontal, 10)
-            .background(isSelected ? AppTheme.brand : AppTheme.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(isSelected ? AppTheme.brandSoft : AppTheme.cardBackground)
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             .overlay {
-                if !isSelected {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(Color.secondary.opacity(0.25))
-                }
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .stroke(isSelected ? AppTheme.brand : Color.secondary.opacity(0.2), lineWidth: isSelected ? 1.5 : 1)
             }
         }
         .buttonStyle(.plain)
@@ -59,10 +118,13 @@ struct PrimaryBottomAction: View {
                 Text(title)
                     .fontWeight(.bold)
             }
-            .frame(maxWidth: .infinity, minHeight: 50)
+            .frame(maxWidth: .infinity, minHeight: 54)
+            .foregroundStyle(.white)
+            .background(AppTheme.gradient, in: Capsule())
+            .opacity(isDisabled || isLoading ? 0.55 : 1)
+            .contentShape(Capsule())
         }
-        .buttonStyle(.borderedProminent)
-        .tint(AppTheme.brand)
+        .buttonStyle(.plain)
         .disabled(isDisabled || isLoading)
         .padding(.horizontal)
         .padding(.top, 8)
@@ -71,46 +133,93 @@ struct PrimaryBottomAction: View {
     }
 }
 
-struct SpotHero: View {
+enum SpotImages {
+    static let coast = load("TouringCoast", extension: "png")
+    static let road = load("TouringRoad", extension: "jpg")
+
+    private static func load(_ name: String, extension ext: String) -> UIImage? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: ext) else { return nil }
+        return UIImage(contentsOfFile: url.path)
+    }
+}
+
+/// Stitch photographs are mood images for this mock, not verified photos of each destination.
+struct SpotArtwork: View {
     let spot: TouringSpot
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            LinearGradient(
-                colors: [AppTheme.brand.opacity(0.95), Color.blue.opacity(0.55)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-
-            Image(systemName: "mountain.2.fill")
-                .font(.system(size: 100))
-                .foregroundStyle(.white.opacity(0.16))
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 8) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack {
-                        ForEach(spot.tags.sorted(by: { $0.displayName < $1.displayName })) { tag in
-                            Text(tag.displayName)
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 5)
-                                .background(.ultraThinMaterial, in: Capsule())
-                        }
-                    }
-                }
-                Text(spot.name)
-                    .font(.title.bold())
-                    .foregroundStyle(.white)
-                    .fixedSize(horizontal: false, vertical: true)
+        GeometryReader { geometry in
+            if let photo = spot.tags.contains(.sea) ? SpotImages.coast : SpotImages.road {
+                Image(uiImage: photo)
+                    .resizable()
+                    .renderingMode(.original)
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .clipped()
+            } else {
+                AppTheme.brandSoft
+                    .overlay(Image(systemName: "mountain.2.fill").foregroundStyle(AppTheme.brand))
             }
-            .padding(20)
         }
-        .frame(minHeight: 220)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityHidden(true)
+    }
+}
+
+struct SpotHero: View {
+    let spot: TouringSpot
+    var height: CGFloat = 380
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Spacer(minLength: 110)
+            Label("九州を走ろう", systemImage: "location.fill")
+                .font(AppTypography.font(.caption, weight: .semibold))
+            Text(spot.name)
+                .font(AppTypography.font(.title, weight: .bold))
+                .fixedSize(horizontal: false, vertical: true)
+            Text(spot.summary)
+                .font(AppTypography.font(.subheadline))
+                .fixedSize(horizontal: false, vertical: true)
+            ViewThatFits(in: .horizontal) {
+                HStack { tagPills }
+                VStack(alignment: .leading) { tagPills }
+            }
+            Label("概算距離 \(spot.distanceKilometers, specifier: "%.0f") km", systemImage: "point.topleft.down.to.point.bottomright.curvepath")
+                .font(AppTypography.font(.caption, weight: .semibold))
+        }
+        .foregroundStyle(.white)
+        .padding(22)
+        .frame(maxWidth: .infinity, minHeight: height, alignment: .bottomLeading)
+        .background {
+            SpotArtwork(spot: spot)
+                .overlay {
+                    LinearGradient(stops: [.init(color: .black.opacity(0.05), location: 0),
+                        .init(color: .black.opacity(0.2), location: 0.3),
+                        .init(color: .black.opacity(0.9), location: 1)],
+                        startPoint: .top, endPoint: .bottom)
+                }
+        }
+        .overlay(alignment: .topTrailing) {
+            Text("イメージ写真")
+                .font(AppTypography.font(.caption2))
+                .foregroundStyle(.white)
+                .padding(8)
+                .background(.black.opacity(0.5), in: Capsule())
+                .padding(14)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(spot.name)。\(spot.tags.map(\.displayName).sorted().joined(separator: "、"))")
+    }
+
+    private var tagPills: some View {
+        ForEach(spot.tags.sorted(by: { $0.displayName < $1.displayName })) { tag in
+            Text(tag.displayName)
+                .font(AppTypography.font(.caption, weight: .semibold))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(.white.opacity(0.18), in: Capsule())
+                .overlay(Capsule().stroke(.white.opacity(0.3)))
+        }
     }
 }
 
@@ -127,18 +236,18 @@ struct TimeSummary: View {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("往復・滞在・15分の余裕込み")
-                        .font(.caption)
+                        .font(AppTypography.font(.caption))
                         .foregroundStyle(.secondary)
                     Text(spot.formattedEstimatedDuration)
-                        .font(.title2.bold())
+                        .font(AppTypography.font(.title2, weight: .bold))
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text("帰着予想")
-                        .font(.caption)
+                        .font(AppTypography.font(.caption))
                         .foregroundStyle(.secondary)
                     Text(returnTime, style: .time)
-                        .font(.headline)
+                        .font(AppTypography.font(.headline))
                 }
             }
 
@@ -146,7 +255,7 @@ struct TimeSummary: View {
                 HStack { breakdown }
                 VStack(alignment: .leading) { breakdown }
             }
-            .font(.subheadline)
+            .font(AppTypography.font(.subheadline))
             .foregroundStyle(.secondary)
         }
         .padding()
@@ -174,7 +283,7 @@ struct ReasonBlock: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text("この場所を選んだ理由")
-                    .font(.headline)
+                    .font(AppTypography.font(.headline))
                 Text(reason)
                     .foregroundStyle(.secondary)
             }
@@ -217,8 +326,8 @@ struct StatusNotice: View {
                 .foregroundStyle(kind.color)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.headline)
-                Text(message).font(.subheadline).foregroundStyle(.secondary)
+                Text(title).font(AppTypography.font(.headline))
+                Text(message).font(AppTypography.font(.subheadline)).foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -235,7 +344,7 @@ struct UndoBanner: View {
     var body: some View {
         HStack(spacing: 12) {
             Text(message)
-                .font(.subheadline)
+                .font(AppTypography.font(.subheadline))
             Spacer()
             Button("取り消す", action: undo)
                 .fontWeight(.bold)

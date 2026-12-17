@@ -15,9 +15,9 @@ struct NavigationConfirmationView: View {
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Apple Mapsへ移ります")
-                        .font(.largeTitle.bold())
+                        .font(AppTypography.font(.largeTitle, weight: .bold))
                     Text(spot.name)
-                        .font(.title3.weight(.semibold))
+                        .font(AppTypography.font(.title3, weight: .semibold))
                     Text("\(spot.latitude, specifier: "%.5f"), \(spot.longitude, specifier: "%.5f")")
                         .font(.caption.monospaced())
                         .foregroundStyle(.secondary)
@@ -62,7 +62,7 @@ struct NavigationConfirmationView: View {
 
     private func safetyRow(_ title: String, icon: String) -> some View {
         Label(title, systemImage: icon)
-            .font(.headline)
+            .font(AppTypography.font(.headline))
             .accessibilityElement(children: .combine)
     }
 

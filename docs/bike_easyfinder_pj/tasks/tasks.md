@@ -31,12 +31,13 @@ draft: false
 
 ### 1. 人の決定・外部手続き・入力待ち
 
-- [ ] **H-01** `[PIC: 人]` Apple Developer Programへ登録し、アプリのTeam・Bundle IDを確定する。
+- [x] **H-01** `[PIC: 人]` Apple Developer Programへ登録し、アプリのTeam・Bundle IDを確定する。
   - ブロック解除: Apple Maps Server API、WeatherKit、実機署名、TestFlight/App Store Connect。
-- [ ] **H-02** `[PIC: 人]` Maps ID、Apple Maps Server API用秘密鍵・JWT発行手順を用意し、資格情報を安全な経路で実行環境へ設定する。
+- [x] **H-02** `[PIC: 人]` Maps ID、Apple Maps Server API用秘密鍵・JWT発行手順を用意し、資格情報を安全な経路で実行環境へ設定する。
   - 完了条件: リポジトリへ秘密情報を保存せず、短期access tokenを発行できる。
-- [ ] **H-03** `[PIC: 人]` POCの140件を実在する都市部・山間部・海沿い・高速可否の経路へ置換し、同一出発時刻にApple Mapsアプリの比較所要時間を記録する。
+- [x] **H-03** `[PIC: AI（人から委任）]` POCの140件を実在地点の経路へ置換し、同一出発時刻の比較所要時間を記録する。
   - 依存: H-01、H-02。
+  - 完了（2026-09-30）: 国土地理院を出典とする7県140件・70往復ペアを準備。利用者承認により比較元をApple Maps Webへ変更し、140件の表示時間を取得した。出発は日本時間2026-10-01 10:00。`data_collection/output/poc-auto/formal-with-web-baselines-v2.csv` に記録。車両出入口・実際の道路種別の目視確認とネイティブアプリとの同等性確認は含まない。
 - [ ] **H-04** `[PIC: 人]` UIデザイン案の画面構造、ブランド、写真運用、興味taxonomyなど事前決定6項目を承認または変更する。
   - 成果物: `SystemDesign/mvp-ui-design-proposal-v1.md` の承認記録。
 - [ ] **H-05** `[PIC: 人]` MVPテスト計画書をレビューし、限定βのリリースゲートとして承認または修正指示する。
@@ -49,6 +50,7 @@ draft: false
 
 - [ ] **A-01** `[PIC: AI]` Apple Maps Server APIを140経路で実測し、成功率、表示時間との誤差、p95、料金・Privacy・利用規約を集計して採用可否を記録する。
   - 依存: H-02、H-03。
+  - 進捗（2026-09-30）: 実在地点・Web比較140件で再測定140/140件成功。5候補性能は14グループ各20回、280/280試行成功、グループ別p95最大1.73秒。Server APIの回避指定はTollsのみで高速道路回避に不適合のため総合FAIL。人の経路・規約等レビューは未実施。詳細は `Handover/apple-maps-poc-reexecution-20260930.md`、代替比較案は `Handover/adr-002-routing-provider-highway-avoidance.md`。
   - 不合格時: 代替Provider比較をADRとして起票し、人へ選択を依頼する。
 - [ ] **A-02** `[PIC: AI]` iOS状態・画面、API、データ、推薦、Provider、WeatherKit、Privacy、Workerの詳細設計（DD-01〜DD-08）を作成する。
   - 依存: H-04。Provider詳細はA-01にも依存する。

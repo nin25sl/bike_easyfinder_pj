@@ -32,7 +32,7 @@ struct SettingsView: View {
             Section("分析") {
                 Toggle("匿名の利用状況を共有", isOn: $appState.analyticsEnabled)
                 Text("任意です。オフでも提案、保存、ナビを利用できます。固定データ版はイベントを送信しません。")
-                    .font(.footnote)
+                    .font(AppTypography.font(.footnote))
                     .foregroundStyle(.secondary)
             }
 
@@ -86,7 +86,7 @@ struct PrivacyPolicyView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text("プライバシーポリシー（要約）")
-                    .font(.largeTitle.bold())
+                    .font(AppTypography.font(.largeTitle, weight: .bold))
                 Text("現在地は提案時にのみ取得し、履歴として保存しません。前回条件とリアクションはこの端末に保存され、設定から消去できます。")
                 Text("分析データの共有は任意です。固定データ版では分析イベントを外部へ送信しません。正式版では公開済みのポリシー全文、送信先、保持期間、削除方法をアプリ内から確認できるようにします。")
                 StatusNotice(

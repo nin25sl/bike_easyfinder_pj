@@ -14,6 +14,13 @@ struct ConditionsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("今日は、どんな気分？")
+                        .font(AppTypography.font(.title, weight: .bold))
+                    Text("時間と好みから、あなたに合う寄り道を。")
+                        .font(AppTypography.font(.subheadline))
+                        .foregroundStyle(.secondary)
+                }
                 locationSection
                 durationSection
                 interestSection
@@ -65,7 +72,7 @@ struct ConditionsView: View {
     private var buttonTitle: String {
         if pendingSearch { return "現在地を確認しています…" }
         if viewModel.resultState == .loading { return "候補を探しています…" }
-        return "この条件で提案を受ける"
+        return "この条件で見つける"
     }
 
     private var locationSection: some View {
@@ -109,9 +116,9 @@ struct ConditionsView: View {
 
     private var interestSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("興味", icon: "sparkles")
+            sectionTitle("好きな過ごし方", icon: "sparkles")
             Text("複数選べます。「おまかせ」は他の選択を解除します。")
-                .font(.footnote)
+                .font(AppTypography.font(.footnote))
                 .foregroundStyle(.secondary)
             LazyVGrid(columns: columns, spacing: 10) {
                 ForEach(SpotInterest.allCases) { interest in
@@ -142,7 +149,7 @@ struct ConditionsView: View {
 
     private func sectionTitle(_ title: String, icon: String) -> some View {
         Label(title, systemImage: icon)
-            .font(.title3.bold())
+            .font(AppTypography.font(.title3, weight: .bold))
     }
 
     private func beginSearch() {
