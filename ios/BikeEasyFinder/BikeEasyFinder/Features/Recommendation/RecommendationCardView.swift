@@ -87,7 +87,19 @@ struct RecommendationCardView: View {
                                 .foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity)
                             TimeSummary(spot: spot)
+                            SpotMapView(spot: spot)
+                                .frame(height: 180)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
                             ReasonBlock(reason: spot.recommendationReason)
+
+                            ForEach(viewModel.recommendationWarnings, id: \.self) { warning in
+                                StatusNotice(
+                                    kind: .info,
+                                    title: "検索範囲を広げました",
+                                    message: warning
+                                )
+                            }
+
                             Text("最終確認 \(spot.verifiedAt.formatted(date: .abbreviated, time: .omitted)) · 出発前に営業・道路状況を確認してください。")
                                 .font(AppTypography.font(.caption))
                                 .foregroundStyle(.secondary)
